@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="ka"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="pathly-build" content="4">
 <title>Pathly — AI Job Finder</title>
-<link rel="stylesheet" href="pathly-v2.css">
+<link rel="stylesheet" href="pathly-v2.css?v=4">
 <header><nav><a href="#" class="brand"><svg width="43" height="43" viewBox="0 0 44 44" aria-hidden="true">
 <defs><path id="leaf" d="M20 20H9C-2 20-2 2 8 2h4q8 0 8 8zM6 9l4-4v3l8 10-10-8H6z" fill-rule="evenodd"/></defs>
 <use href="#leaf" fill="#084bff"/><use href="#leaf" transform="rotate(90 22 22)" fill="#ff3038"/><use href="#leaf" transform="rotate(180 22 22)" fill="#13af4b"/><use href="#leaf" transform="rotate(270 22 22)" fill="#ffc300"/></svg>Pathly</a>
@@ -10,7 +11,10 @@
 <main>
 <div class="hero">
 <div class="pill"><i></i> AI კარიერული ასისტენტი</div>
-<h1>იპოვე <em>შენი</em> სამსახური</h1>
+<h1 aria-label="იპოვე შენი სამსახური"><span>იპოვე</span> <em>შენი<svg aria-hidden="true" viewBox="0 0 210 30" preserveAspectRatio="none" class="marker">
+<path pathLength="100" d="M6 20 Q104 -7 203 17"/>
+<path pathLength="100" d="M203 17 Q147 6 72 25"/>
+</svg></em> <span>სამსახური</span></h1>
 <p>შეადარე შენი უნარები ვაკანსიებს და გაიგე, რა ისწავლო შემდეგ.</p>
 </div>
 <div class="stage">
@@ -42,4 +46,4 @@
 <section id="jobs"><div class="row jobbar"><h2 id="title">ვაკანსიები</h2><div class="row filters"><select aria-label="წყარო" id="filter"><option>ყველა წყარო</option><option>რეალური</option><option>დემო</option></select><button id="add">＋ ვაკანსიის დამატება</button></div><button id="all"></button></div><div id="cards"></div></section>
 </main><footer>Pathly &nbsp; · &nbsp; AI Mini Hackathon &nbsp; · &nbsp; Giorgi Khuchua</footer>
 <dialog><button id="close" aria-label="დახურვა">×</button><div id="body"></div></dialog>
-<script src="model.js"></script><script src="app.js"></script><script src="flight.js?v=3"></script></html>
+<script src="model.js?v=4"></script><script src="app.js?v=4"></script><script src="flight.js?v=4"></script><script src="updates.js?v=4"></script></html>
