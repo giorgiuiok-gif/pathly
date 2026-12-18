@@ -1,24 +1,45 @@
 <!doctype html>
 <html lang="ka"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pathly — AI Job Finder</title>
-<link rel="stylesheet" href="style.css">
-<header><nav><a href="#" class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#6346ed"/><path d="M9 26l7-7-5-5 15-4-4 15-5-5" stroke="white" fill="white" stroke-linejoin="round" stroke-width="2"/></svg>Pathly</a>
+<link rel="stylesheet" href="pathly-v2.css">
+<header><nav><a href="#" class="brand"><svg width="43" height="43" viewBox="0 0 44 44" aria-hidden="true">
+<defs><path id="leaf" d="M20 20H9C-2 20-2 2 8 2h4q8 0 8 8zM6 9l4-4v3l8 10-10-8H6z" fill-rule="evenodd"/></defs>
+<use href="#leaf" fill="#084bff"/><use href="#leaf" transform="rotate(90 22 22)" fill="#ff3038"/><use href="#leaf" transform="rotate(180 22 22)" fill="#13af4b"/><use href="#leaf" transform="rotate(270 22 22)" fill="#ffc300"/></svg>Pathly</a>
 <a class="active" href="#editor">CV ანალიზი</a><a href="#jobs">ვაკანსიები</a>
 <button id="help"><span>?</span> როგორ მუშაობს</button></nav></header>
 <main>
 <div class="hero">
 <div class="pill"><i></i> AI კარიერული ასისტენტი</div>
 <h1>იპოვე <em>შენი</em> სამსახური</h1>
-<p>გაანალიზე CV, შეადარე შენი უნარები ვაკანსიებს<br>და გაიგე, რა ისწავლო შემდეგ.</p>
+<p>შეადარე შენი უნარები ვაკანსიებს და გაიგე, რა ისწავლო შემდეგ.</p>
 </div>
+<div class="stage">
+<div class="sky" aria-hidden="true">
+<div class="left">
+<svg class="trail" viewBox="0 0 300 430"><path fill="none" stroke="#11192c" stroke-width="3" stroke-dasharray="12 12" stroke-linecap="round" d="M205 369C71 393 29 237 112 263C178 284 50 395 25 309Q8 251 110 184"/></svg>
+<canvas id="plane" width="720" height="660"></canvas>
+<div class="aster">✳</div><div class="ball"></div>
+</div>
+<div class="right">
+<div class="spark">✦</div>
+<div class="target"><div class="disk"><div><div><div><div></div></div></div></div></div>
+<svg viewBox="0 0 300 300" class="dart">
+<defs>
+<linearGradient id="fin" x2="0" y2="1"><stop stop-color="#88adff"/><stop offset=".3" stop-color="#174cff"/><stop offset=".88" stop-color="#042fc1"/><stop offset="1" stop-color="#011b80"/></linearGradient>
+<linearGradient id="shaft" x2="0" y2="1"><stop stop-color="#1038cc"/><stop offset=".29" stop-color="#659aff"/><stop offset=".55" stop-color="#164fff"/><stop offset="1" stop-color="#001475"/></linearGradient>
+</defs>
+<g transform="translate(133 150) rotate(-31)"><path fill="url(#fin)" d="M100 0 Q119-50 159-40 Q172-38 162 0 Q182 42 155 37 Q110 35 100 0"/><path fill="url(#shaft)" d="M0 0 Q4-5 35-6L167-10 C180-10 180 10 167 10L35 6Q4 5 0 0"/></g>
+</svg></div>
+<div class="check"><svg viewBox="0 0 84 84"><path d="M21 44L36 57L64 26" stroke="white" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div></div>
 <section id="editor">
-<div class="row"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6548ed" stroke-width="1.8" stroke-linejoin="round"><path d="M5 2h10l5 5v15H5z M14 2v6h6M8 12h9M8 16h6"/></svg> შენი CV</h2><button id="sample">სცადე მაგალითი ⌄</button></div>
+<div class="row"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#124aff" stroke-width="1.8" stroke-linejoin="round"><path d="M5 2h10l5 5v15H5z M14 2v6h6M8 12h9M8 16h6"/></svg> შენი CV</h2><button id="sample">სცადე მაგალითი ⌄</button></div>
 <div class="input"><textarea id="cv" aria-label="შენი CV" maxlength="15000" placeholder="ჩასვი CV-ის ტექსტი აქ...&#10;მიუთითე გამოცდილება, განათლება და უნარები."></textarea><div class="row"><button id="clear">გასუფთავება</button><small id="count"></small></div></div>
 <div id="error" role="alert"></div>
 <div class="row actions"><small><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> შენი CV მხოლოდ ამ ბრაუზერში მუშავდება</small><button class="cta" id="run"><i></i> CV-ის ანალიზი <b>→</b></button></div>
 </section>
-<section hidden id="results"></section>
-<section id="jobs"><div class="row"><h2 id="title">ვაკანსიები</h2><button id="all"></button></div><div class="row filters"><select aria-label="წყარო" id="filter"><option>ყველა წყარო</option><option>რეალური</option><option>დემო</option></select><button id="add">＋ ვაკანსიის დამატება</button></div><div id="cards"></div></section>
+</div><section hidden id="results"></section>
+<section id="jobs"><div class="row jobbar"><h2 id="title">ვაკანსიები</h2><div class="row filters"><select aria-label="წყარო" id="filter"><option>ყველა წყარო</option><option>რეალური</option><option>დემო</option></select><button id="add">＋ ვაკანსიის დამატება</button></div><button id="all"></button></div><div id="cards"></div></section>
 </main><footer>Pathly &nbsp; · &nbsp; AI Mini Hackathon &nbsp; · &nbsp; Giorgi Khuchua</footer>
 <dialog><button id="close" aria-label="დახურვა">×</button><div id="body"></div></dialog>
-<script src="model.js"></script><script src="app.js"></script></html>
+<script src="model.js"></script><script src="app.js"></script><script src="flight.js"></script></html>
